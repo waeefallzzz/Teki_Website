@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teki Monkey | About</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/ico" href="../favicon.ico">
+    <meta name="view-transition" content="same-origin">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Notable&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <a href="../index.html">
+            <img src="../images/tekiwordmark.png" id="headerlogo" alt="">
+        </a>
+
+        <button class="burger" id="burger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav">
+            <a href="../index.html">Home</a>
+            <a href="#top">About</a>
+            <a href="./reserve.html">Reserve</a>
+            <a href="./contact.html">Contact</a>
+        </nav>
+    </header>
+    
+    <main>
+        <div id="top" class="herobanner otherpage">
+            <h1 class="maintitle herotext othertext">ABOUT <span class="redtext">TEKI</span> MONKEY</h1>
+            <p class="subtitle herotext">
+                Learn more about our studio!
+            </p>
+        </div>
+
+        <div class="section-divider">
+            <h2>ABOUT OUR STUDIO</h2>
+        </div>
+
+        <div class="container flexcolumn">
+            <div class="about-card">
+                <img class="gradient shadow" src="../images/about1.jpg" alt="">
+                <div class="text-container abouttext">
+                    <h3>What is Teki Monkey?</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Id ratione similique incidunt, natus deserunt aperiam harum quaerat voluptate ipsam ipsa, officia molestias porro corrupti dolores vero illo! Suscipit, enim illo!</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="text-container abouttext">
+                    <h3>What do we offer?</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Id ratione similique incidunt, natus deserunt aperiam harum quaerat voluptate ipsam ipsa, officia molestias porro corrupti dolores vero illo! Suscipit, enim illo!</p>
+                </div>
+                <img class="gradient shadow" src="../images/about2.jpg" alt="">
+            </div>
+        </div>
+        
+        <div class="section-divider">
+            <h2>OUR LOCATION</h2>
+        </div>
+
+        <div class="container">
+            <div class="smallcontainer gradient">
+                <h1>Find Us</h1>
+                <hr>
+                <div class="smallercontainer">
+                    <div class="mapcontainer">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.448587277926!2d120.99458577493319!3d14.687205674950796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7005890cad3%3A0x346ff87854a8a26f!2sTEKI%20MONKEY%20BAND%20STUDIO!5e0!3m2!1sen!2sph!4v1779186190662!5m2!1sen!2sph" 
+                    width="600" height="450" style="border:0;" 
+                    allowfullscreen="" loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    </div>
+                    <div class="contactinfo">
+                        <h2>Contact Us!</h2>
+                        <hr>
+                        <ul type="none">
+                            <li>5017 Gen. T. de Leon, Valenzuela, 1442 Metro Manila</li>
+                            <li>+63 912 345 6789</li>
+                            <li>tekimonkey@gmail.com</li>
+                        </ul>
+                        <a href="#" class="btn btn-reserve">Reserve Now</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <img id="footerlogo" src="../images/tekiicon.png" alt="">
+        <h4>Teki Monkey Band Rehearsal Studio</h4>
+        <hr>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="#top">About</a>
+            <a href="../html/reserve.html">Reserve</a>
+            <a href="../html/contact.html">Contact</a>
+        </nav>
+        <a href="https://www.facebook.com/profile.php?id=61580019908824" target="_blank" rel="noopener noreferrer">
+            <div class="fb-row">
+            <img src="../images/facebook.png" alt="">
+            <p>Teki Monkey Band Studio</p>
+        </div>
+        </a>
+        <p class="footer-copyright">
+            Teki Monkey Band Rehearsal Studio Website &copy; 2026. Developed by Macinas and Rafols. All Rights Reserved.
+        </p>
+    </footer>
+
+<script>
+  const burger = document.getElementById("burger");
+  const nav    = document.getElementById("main-nav");
+  burger.addEventListener("click", () => {
+    burger.classList.toggle("open");
+    nav.classList.toggle("mobile-open");
+  });
+  // Close menu when a link is clicked
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      burger.classList.remove("open");
+      nav.classList.remove("mobile-open");
+    });
+  });
+  
+</script>
+</body>
+</html>

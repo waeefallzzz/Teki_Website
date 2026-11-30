@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teki Monkey | Home</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/ico" href="favicon.ico">
+    <meta name="view-transition" content="same-origin">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Notable&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <a href="#top">
+            <img src="./images/tekiwordmark.png" id="headerlogo" alt="">
+        </a>
+
+        <button class="burger" id="burger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav">
+            <a href="#top">Home</a>
+            <a href="./html/about.html">About</a>
+            <a href="./html/reserve.html">Reserve</a>
+            <a href="./html/contact.html">Contact</a>
+        </nav>
+    </header>
+    
+    <main>
+        <div id="top" class="herobanner">
+            <h1 class="maintitle herotext"><span class="redtext">TEKI</span> MONKEY</h1>
+            <h2 class="subheading herotext">Band Rehearsal Studio</h2>
+            <p class="subtitle herotext">A premiere, affordable, and reliable space for musicians to
+            create and express their music and sound comfortably.
+            </p>
+            <div class="button-group">
+                <a href="./html/reserve.html" class="btn btn-reserve">Reserve Now</a>
+                <a href="./html/about.html" class="btn btn-learn">Learn More</a>
+            </div>
+        </div>
+
+        <div class="section-divider">
+            <h2>OUR STUDIO</h2>
+        </div>
+
+        <div class="video-container">
+            <video src="./images/DemoReelz.mp4" controls poster=""></video>
+            <div class="promo-section">
+                <div class="promo glow gradient">
+                <h2>Promo Rate!</h2>
+                <p>
+                    Reserve <span class="bold">4 hours</span> for <span class="bold">only 1000 Pesos!</span>
+                </p>
+                </div>
+                <div class="promo black">
+                    <h2>Book a Reservation Now!</h2>
+                    <p>
+                        Jam out now! Make a reservation at Teki Monkey Band Studio for only <span class="bold">300 pesos per hour!</span>
+                    </p>
+                    <a href="#" class="btn btn-reserve">Reserve Now</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-divider">
+            <h2>CUSTOMER TESTIMONIALS</h2>
+        </div>
+
+        <div class="container">
+            <div class="customer-card">
+                <img src="./images/testimonial_1.jpg" alt="">
+                <div class="text-container">
+                    <h3>SKIBIDI</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus, numquam. Voluptas, error officia possimus laudantium quidem illum pariatur excepturi fuga unde libero magnam eveniet, inventore amet rem deserunt! Odit, obcaecati.</p>
+                </div>
+                
+            </div>
+            <div class="customer-card">
+                <img src="./images/testimonial_1.jpg" alt="">
+                <div class="text-container">
+                    <h3>SKIBIDI</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae porro nostrum optio quibusdam magnam quam architecto rerum nam nulla quaerat, delectus, earum in tempore quas vel tempora voluptatibus natus ratione?</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <img id="footerlogo" src="./images/tekiicon.png" alt="">
+        <h4>Teki Monkey Band Rehearsal Studio</h4>
+        <hr>
+        <nav>
+            <a href="#top">Home</a>
+            <a href="./html/about.html">About</a>
+            <a href="./html/reserve.html">Reserve</a>
+            <a href="./html/contact.html">Contact</a>
+        </nav>
+        <a href="https://www.facebook.com/profile.php?id=61580019908824" target="_blank" rel="noopener noreferrer">
+            <div class="fb-row">
+            <img src="./images/facebook.png" alt="">
+            <p>Teki Monkey Band Studio</p>
+        </div>
+        </a>
+        <p class="footer-copyright">
+            Teki Monkey Band Rehearsal Studio Website &copy; 2026. Developed by Macinas and Rafols. All Rights Reserved.
+        </p>
+    </footer>
+
+<script>
+  const burger = document.getElementById("burger");
+  const nav    = document.getElementById("main-nav");
+  burger.addEventListener("click", () => {
+    burger.classList.toggle("open");
+    nav.classList.toggle("mobile-open");
+  });
+  // Close menu when a link is clicked
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      burger.classList.remove("open");
+      nav.classList.remove("mobile-open");
+    });
+  });
+
+  
+</script>
+</body>
+</html>

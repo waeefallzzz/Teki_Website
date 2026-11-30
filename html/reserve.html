@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teki Monkey | Reserve</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/ico" href="../favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Notable&display=swap" rel="stylesheet">
+</head>
+
+<body>
+ 
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <a href="../index.html">
+    <img src="../images/tekiwordmark.png" id="headerlogo" alt="Teki Monkey" />
+  </a>
+  <button class="burger" id="burger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="./about.html">About</a>
+    <a href="#top" class="active">Reserve</a>
+    <a href="./contact.html">Contact</a>
+  </nav>
+</header>
+ 
+<!-- ══════════════ HERO ══════════════ -->
+<div id="top" class="herobanner">
+  <h1 class="maintitle herotext othertext"><span class="redtext">MAKE A</span> RESERVATION</h1>
+  <p class="hero-sub">Book your rehearsal slot in minutes. Fill in your details and lock in your session with Teki Monkey Band Rehearsal Studio.</p>
+  <button class="btn-hero" onclick="openModal()">BOOK YOUR SESSION</button>
+</div>
+ 
+<!-- ══════════════ POLICIES ══════════════ -->
+<div class="section-divider"><h2>STUDIO POLICIES &amp; INFO</h2></div>
+ 
+<section class="policy-section">
+  <div class="policy-card">
+    <h3>Studio Rental Policies</h3>
+    <ul class="policy-list">
+      <li>Reservations must be made at least 24 hours in advance.</li>
+      <li>A 50% deposit is required to confirm your booking.</li>
+      <li>Cancellations are non-refundable. Later cancellations forfeit the deposit.</li>
+      <li>A maximum of 8 people are allowed per session per room.</li>
+      <li>No food or drinks allowed near instruments and equipment.</li>
+      <li>Clients are responsible for any damages during their session.</li>
+      <li>Please arrive 10 minutes early for setup. Session time begins at the booked hour.</li>
+      <li>Smoking and alcohol are strictly prohibited inside the studio.</li>
+    </ul>
+  </div>
+ 
+  <div class="cta-card">
+    <h3>READY TO JAM?</h3>
+    <p>Secure your rehearsal slot today. Available morning, afternoon, and evening sessions every day of the week.</p>
+    <button class="btn-open-modal" onclick="openModal()">RESERVE YOUR SLOT</button>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalCard">
+ 
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title-block">
+        <h2> BOOK YOUR SESSION</h2>
+        <p id="modalStepLabel">Step 1 of 3 — Choose your date &amp; time</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    </div>
+ 
+    <!-- Step Tracker -->
+    <div class="step-tracker">
+      <div class="step-dot active" id="dot1">1</div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-dot" id="dot2">2</div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-dot" id="dot3">3</div>
+    </div>
+    <div class="step-labels">
+      <span class="step-label active" id="lbl1">Schedule</span>
+      <span class="step-label" id="lbl2">Your Info</span>
+      <span class="step-label" id="lbl3">Confirm</span>
+    </div>
+ 
+    <!-- Modal Body -->
+    <div class="modal-body">
+ 
+      <!-- ── STEP 1: Schedule ── -->
+      <div class="step-panel visible" id="step1">
+ 
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sesDate">Date</label>
+            <input type="date" id="sesDate" onchange="checkAvailability()" />
+            <span class="error-msg" id="err-sesDate"></span>
+          </div>
+          <div class="form-group">
+            <label for="sesTime">Start Time</label>
+            <select id="sesTime" onchange="checkAvailability()">
+              <option value="">Select time</option>
+              <option>8:00 AM</option>
+              <option>9:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>3:00 PM</option>
+              <option>4:00 PM</option>
+              <option>5:00 PM</option>
+              <option>6:00 PM</option>
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+              <option>9:00 PM</option>
+            </select>
+            <span class="error-msg" id="err-sesTime"></span>
+          </div>
+        </div>
+ 
+        <div class="form-group" id="availBadgeWrap" style="display:none">
+          <div class="avail-badge">
+            <div class="avail-dot"></div>
+            Slot available — select your duration below
+          </div>
+        </div>
+ 
+        <div class="form-group">
+          <label>Duration</label>
+          <div class="chip-group" id="durationChips">
+            <div class="chip" onclick="selectDuration(this,'1 Hour')">1 Hour</div>
+            <div class="chip" onclick="selectDuration(this,'2 Hours')">2 Hours</div>
+            <div class="chip" onclick="selectDuration(this,'3 Hours')">3 Hours</div>
+            <div class="chip" onclick="selectDuration(this,'4 Hours')">4 Hours</div>
+            <div class="chip" onclick="selectDuration(this,'Half Day')">Half Day</div>
+          </div>
+          <span class="error-msg" id="err-duration"></span>
+        </div>
+ 
+        
+ 
+        <div class="modal-nav">
+          <button class="btn-next" onclick="goNext(1)">NEXT &rarr;</button>
+        </div>
+      </div>
+ 
+      <!-- ── STEP 2: Your Info ── -->
+      <div class="step-panel" id="step2">
+ 
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="Juan" />
+            <span class="error-msg" id="err-firstName"></span>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="dela Cruz" />
+            <span class="error-msg" id="err-lastName"></span>
+          </div>
+        </div>
+ 
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@email.com" />
+          <span class="error-msg" id="err-email"></span>
+        </div>
+ 
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX" />
+          <span class="error-msg" id="err-phone"></span>
+        </div>
+ 
+        <div class="form-group">
+          <label for="bandName">Band / Artist Name</label>
+          <input type="text" id="bandName" placeholder="e.g. The Riff Lords" />
+          <span class="error-msg" id="err-bandName"></span>
+        </div>
+ 
+ 
+        <div class="form-group">
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" placeholder="Any special requests, equipment needs, etc."></textarea>
+        </div>
+ 
+        <div class="modal-nav">
+          <button class="btn-back" onclick="goBack(2)">&larr; BACK</button>
+          <button class="btn-next" onclick="goNext(2)">NEXT &rarr;</button>
+        </div>
+      </div>
+ 
+      <!-- ── STEP 3: Confirm ── -->
+      <div class="step-panel" id="step3">
+ 
+        <div class="confirm-summary">
+          <h4> &nbsp;Booking Summary</h4>
+          <div class="summary-row">
+            <span>Date</span>
+            <span id="sum-date">—</span>
+          </div>
+          <div class="summary-row">
+            <span>Start Time</span>
+            <span id="sum-time">—</span>
+          </div>
+          <div class="summary-row">
+            <span>Duration</span>
+            <span id="sum-duration">—</span>
+          </div>
+          <div class="summary-row">
+            <span>Name</span>
+            <span id="sum-name">—</span>
+          </div>
+          <div class="summary-row">
+            <span>Email</span>
+            <span id="sum-email">—</span>
+          </div>
+          <div class="summary-row">
+            <span>Phone</span>
+            <span id="sum-phone">—</span>
+          </div>
+          <div class="summary-row">
+            <span>Band / Artist</span>
+            <span id="sum-band">—</span>
+          </div>
+          
+        </div>
+ 
+        <div class="terms-row">
+          <input type="checkbox" id="termsCheck" />
+          <p>I have read and agree to the <a href="#">Studio Rental Policies</a>. I understand that a 50% deposit is required and that cancellations are non-refundable.</p>
+        </div>
+        <span class="error-msg" id="err-terms"></span>
+ 
+        <div class="modal-nav" style="flex-direction:column; gap:10px;">
+          <button class="btn-submit" onclick="submitReservation()"> &nbsp;CONFIRM RESERVATION</button>
+          <button class="btn-back" style="flex:none;width:100%;" onclick="goBack(3)">&larr; EDIT DETAILS</button>
+        </div>
+      </div>
+ 
+      <!-- ── SUCCESS ── -->
+    <div class="step-panel" id="stepSuccess">
+        <div class="success-screen">
+            <h3>COMPLETE YOUR PAYMENT</h3>
+                <p>Please scan the GCash QR code below to pay the 50% reservation deposit.</p>
+        <div class="gcash-box">
+            <img src="../images/qrcode.jpg" alt="GCash QR Code" class="gcash-qr">
+
+        <div class="payment-info">
+            <p><strong>GCash Name:</strong> Teki Monkey Studio</p>
+            <p><strong>GCash Number:</strong> 09XX XXX XXXX</p>
+            <p><strong>Reference:</strong> <span id="bookingRef">TM-0000</span></p>
+        </div>
+    </div>
+
+<div class="form-group">
+  <label for="proofUpload">Upload Proof of Payment</label>
+  <input type="file" id="proofUpload" accept="image/*">
+</div>
+
+<button class="btn-submit">
+  SUBMIT PAYMENT PROOF
+</button>
+          <div class="booking-ref">
+            <span id="bookingRef">TM-0000</span>
+            <p>BOOKING REFERENCE</p>
+          </div>
+          <p>Please settle your 50% deposit at least 24 hours before your session to lock in your slot.</p>
+          <br />
+          <button class="btn-open-modal" style="max-width:260px;margin-top:10px;" onclick="resetModal()">BOOK ANOTHER SESSION</button>
+        </div>
+      </div>
+ 
+    </div><!-- /modal-body -->
+  </div><!-- /modal -->
+</div><!-- /overlay -->
+
+<footer>
+        <img id="footerlogo" src="../images/tekiicon.png" alt="">
+        <h4>Teki Monkey Band Rehearsal Studio</h4>
+        <hr>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="./about.html">About</a>
+            <a href="#top">Reserve</a>
+            <a href="./contact.html">Contact</a>
+        </nav>
+        <a href="https://www.facebook.com/profile.php?id=61580019908824" target="_blank" rel="noopener noreferrer">
+            <div class="fb-row">
+            <img src="../images/facebook.png" alt="">
+            <p>Teki Monkey Band Studio</p>
+        </div>
+        </a>
+        <p class="footer-copyright">
+            Teki Monkey Band Rehearsal Studio Website &copy; 2026. Developed by Macinas and Rafols. All Rights Reserved.
+        </p>
+    </footer>
+
+<script>
+  /* ── GLOBALS ── */
+  let selectedDuration = '';
+  let currentStep = 1;
+ 
+  /* ── OPEN / CLOSE ── */
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    // Set min date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('sesDate').min = tomorrow.toISOString().split('T')[0];
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+ 
+  /* ── DURATION CHIPS ── */
+  function selectDuration(el, val) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedDuration = val;
+    clearErr('duration');
+  }
+ 
+  /* ── AVAILABILITY BADGE ── */
+  function checkAvailability() {
+    const d = document.getElementById('sesDate').value;
+    const t = document.getElementById('sesTime').value;
+    document.getElementById('availBadgeWrap').style.display = (d && t) ? 'block' : 'none';
+  }
+ 
+  /* ── STEP TRACKER UI ── */
+  const stepLabels = ['', 'Step 1 of 3 — Choose your date & time', 'Step 2 of 3 — Your details', 'Step 3 of 3 — Review & confirm'];
+ 
+  function updateTracker(step) {
+    for (let i = 1; i <= 3; i++) {
+      const dot = document.getElementById('dot' + i);
+      const lbl = document.getElementById('lbl' + i);
+      dot.classList.remove('active','done');
+      lbl.classList.remove('active','done');
+      if (i < step) { dot.classList.add('done'); dot.innerHTML = '✓'; lbl.classList.add('done'); }
+      else if (i === step) { dot.classList.add('active'); dot.innerHTML = i; lbl.classList.add('active'); }
+      else { dot.innerHTML = i; }
+    }
+    for (let i = 1; i <= 2; i++) {
+      document.getElementById('line' + i).classList.toggle('done', i < step);
+    }
+    document.getElementById('modalStepLabel').textContent = stepLabels[step] || '';
+  }
+ 
+  function showStep(n) {
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('visible'));
+    const target = n === 'success' ? document.getElementById('stepSuccess') : document.getElementById('step' + n);
+    if (target) target.classList.add('visible');
+    currentStep = n;
+    if (typeof n === 'number') updateTracker(n);
+    document.getElementById('modalCard').scrollTop = 0;
+  }
+ 
+  /* ── VALIDATION HELPERS ── */
+  function clearErr(id) {
+    const el = document.getElementById('err-' + id);
+    const input = document.getElementById(id);
+    if (el) el.textContent = '';
+    if (input) input.classList.remove('field-error');
+  }
+  function setErr(id, msg) {
+    const el = document.getElementById('err-' + id);
+    const input = document.getElementById(id);
+    if (el) el.textContent = msg;
+    if (input) input.classList.add('field-error');
+    return false;
+  }
+  function reqField(id, label) {
+    const el = document.getElementById(id);
+    if (!el) return true;
+    if (!el.value.trim()) return setErr(id, label + ' is required.');
+    clearErr(id);
+    return true;
+  }
+ 
+  /* ── NAVIGATION ── */
+  function goNext(from) {
+    if (from === 1) {
+      let ok = true;
+      ok = reqField('sesDate', 'Date') && ok;
+      ok = reqField('sesTime', 'Start time') && ok;
+      if (!selectedDuration) { document.getElementById('err-duration').textContent = 'Please select a duration.'; ok = false; }
+      else clearErr('duration');
+      if (!ok) return;
+      showStep(2);
+    } else if (from === 2) {
+      let ok = true;
+      ok = reqField('firstName', 'First name') && ok;
+      ok = reqField('lastName', 'Last name') && ok;
+      const email = document.getElementById('email').value.trim();
+      if (!email) { setErr('email','Email is required.'); ok = false; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email','Enter a valid email.'); ok = false; }
+      else clearErr('email');
+      ok = reqField('phone', 'Phone number') && ok;
+      ok = reqField('bandName', 'Band/Artist name') && ok;
+      if (!ok) return;
+      fillSummary();
+      showStep(3);
+    }
+  }
+  function goBack(from) {
+    showStep(from - 1);
+  }
+ 
+  /* ── FILL SUMMARY ── */
+  function fillSummary() {
+    const date = document.getElementById('sesDate').value;
+    const formatted = date ? new Date(date + 'T00:00').toLocaleDateString('en-PH',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) : '—';
+    document.getElementById('sum-date').textContent     = formatted;
+    document.getElementById('sum-time').textContent     = document.getElementById('sesTime').value || '—';
+    document.getElementById('sum-duration').textContent = selectedDuration || '—';
+    document.getElementById('sum-name').textContent     = (document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value).trim() || '—';
+    document.getElementById('sum-email').textContent    = document.getElementById('email').value || '—';
+    document.getElementById('sum-phone').textContent    = document.getElementById('phone').value || '—';
+    document.getElementById('sum-band').textContent     = document.getElementById('bandName').value || '—';
+  }
+ 
+  /* ── SUBMIT ── */
+  function submitReservation() {
+    if (!document.getElementById('termsCheck').checked) {
+      document.getElementById('err-terms').textContent = 'You must agree to the studio policies.';
+      return;
+    }
+    document.getElementById('err-terms').textContent = '';
+    // Generate reference
+    const ref = 'TM-' + String(Math.floor(Math.random() * 9000) + 1000);
+    document.getElementById('bookingRef').textContent = ref;
+    showStep('success');
+    document.getElementById('modalStepLabel').textContent = 'Reservation confirmed!';
+    // Hide step tracker on success
+    document.querySelector('.step-tracker').style.display = 'none';
+    document.querySelector('.step-labels').style.display = 'none';
+  }
+ 
+  /* ── RESET ── */
+  function resetModal() {
+    // Reset form fields
+    ['sesDate','sesTime','firstName','lastName','email','phone','bandName','notes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.getElementById('termsCheck').checked = false;
+    selectedDuration = '';
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    document.getElementById('availBadgeWrap').style.display = 'none';
+    document.querySelector('.step-tracker').style.display = 'flex';
+    document.querySelector('.step-labels').style.display = 'flex';
+    showStep(1);
+  }
+</script>
+<script>
+  const burger = document.getElementById("burger");
+  const nav    = document.getElementById("main-nav");
+  burger.addEventListener("click", () => {
+    burger.classList.toggle("open");
+    nav.classList.toggle("mobile-open");
+  });
+  // Close menu when a link is clicked
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      burger.classList.remove("open");
+      nav.classList.remove("mobile-open");
+    });
+  });
+</script>
+</body>
